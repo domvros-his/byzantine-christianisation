@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Map: Εκχριστιανισμός Σλάβων</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f7;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* --- ΣΤΥΛ MIND MAP --- */
+        .mindmap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: auto;
+            padding: 20px;
+            width: 100%; /* Για να πιάνει όλο το πλάτος */
+        }
+
+        ul {
+            padding-top: 20px; 
+            position: relative;
+            transition: all 0.5s;
+            display: flex;
+            justify-content: center;
+        }
+
+        li {
+            float: left; 
+            text-align: center;
+            list-style-type: none;
+            position: relative;
+            padding: 20px 5px 0 5px;
+            transition: all 0.5s;
+        }
+
+        /* Γραμμές σύνδεσης */
+        li::before, li::after {
+            content: '';
+            position: absolute; 
+            top: 0; 
+            right: 50%;
+            border-top: 2px solid #ccc;
+            width: 50%; 
+            height: 20px;
+        }
+
+        li::after {
+            right: auto; 
+            left: 50%;
+            border-left: 2px solid #ccc;
+        }
+
+        li:only-child::after, li:only-child::before {
+            display: none;
+        }
+
+        li:only-child { padding-top: 0; }
+
+        li:first-child::before, li:last-child::after {
+            border: 0 none;
+        }
+
+        li:last-child::before{
+            border-right: 2px solid #ccc;
+            border-radius: 0 5px 0 0;
+        }
+
+        li:first-child::after{
+            border-radius: 5px 0 0 0;
+        }
+
+        ul ul::before{
+            content: '';
+            position: absolute; 
+            top: 0; 
+            left: 50%;
+            border-left: 2px solid #ccc;
+            width: 0; 
+            height: 20px;
+        }
+
+        /* Στυλ Κόμβων (Nodes) */
+        .node {
+            border: 2px solid #3498db;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #333;
+            font-family: arial, verdana, tahoma;
+            font-size: 14px;
+            display: inline-block;
+            border-radius: 5px;
+            transition: all 0.3s;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            min-width: 120px; /* Λίγο φαρδύτερο για να χωράει το κείμενο */
+            position: relative;
+        }
+
+        .node:hover {
+            transform: scale(1.05);
+            z-index: 10;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Χρωματισμός ανά επίπεδο - ΔΙΟΡΘΩΣΗ ΧΡΩΜΑΤΩΝ */
+        .root .node { 
+            background-color: #2c3e50; 
+            color: white; 
+            font-weight: bold; 
+            font-size: 1.2em; 
+        }
+        
+        .level-1 .node { 
+            background-color: #3498db; 
+            color: white; 
+        }
+        
+        .level-2 .node { 
+            background-color: #e67e22; 
+            color: white; 
+        }
+        
+        /* ΔΙΟΡΘΩΣΗ: Πράσινο φόντο με λευκά γράμματα για αντίθεση */
+        .level-3 .node { 
+            background-color: #27ae60; 
+            color: white; 
+            border-color: #1e8449;
+            font-weight: 500;
+        }
+
+        /* Σύμβολο Expand/Collapse */
+        .toggle-icon {
+            display: inline-block;
+            margin-left: 8px;
+            font-size: 12px;
+            width: 15px;
+            height: 15px;
+            line-height: 15px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            text-align: center;
+            color: white; /* Σιγουρεύουμε ότι το σύμβολο είναι λευκό */
+        }
+
+        /* Κλάση για απόκρυψη */
+        .hidden {
+            display: none;
+        }
+
+        /* Footer - Μονόγραμμο */
+        .footer {
+            margin-top: auto;
+            padding: 15px;
+            text-align: center;
+            font-size: 0.85em;
+            color: #555;
+            width: 100%;
+            border-top: 1px solid #ddd;
+            background-color: #f9f9f9;
+            
+            /* Κώδικας για διατήρηση σε μία γραμμή */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🧠 Νοητικός Χάρτης: Η Διάδοση του Χριστιανισμού</h1>
+    <p style="color:#666; margin-bottom:20px;">Κάντε κλικ στους κόμβους (+) για να ξεδιπλώσετε τα κλαδιά.</p>
+
+    <div class="mindmap">
+        <ul>
+            <li class="root">
+                <div class="node" onclick="toggleNode(this)">Εκχριστιανισμός Σλάβων <span class="toggle-icon">-</span></div>
+                <ul>
+                    <li class="level-1">
+                        <div class="node" onclick="toggleNode(this)">Μοραβοί (863) <span class="toggle-icon">+</span></div>
+                        <ul class="hidden">
+                            <li class="level-2">
+                                <div class="node" onclick="toggleNode(this)">Αίτημα <span class="toggle-icon">+</span></div>
+                                <ul class="hidden">
+                                    <li class="level-3"><div class="node">Ραστισλάβος</div></li>
+                                    <li class="level-3"><div class="node">Αποφυγή Γερμανών</div></li>
+                                </ul>
+                            </li>
+                            <li class="level-2">
+                                <div class="node" onclick="toggleNode(this)">Ιεραπόστολοι <span class="toggle-icon">+</span></div>
+                                <ul class="hidden">
+                                    <li class="level-3"><div class="node">Κύριλλος & Μεθόδιος</div></li>
+                                    <li class="level-3"><div class="node">Από Θεσσαλονίκη</div></li>
+                                </ul>
+                            </li>
+                            <li class="level-2">
+                                <div class="node" onclick="toggleNode(this)">Έργο <span class="toggle-icon">+</span></div>
+                                <ul class="hidden">
+                                    <li class="level-3"><div class="node">Σλαβικό Αλφάβητο</div></li>
+                                    <li class="level-3"><div class="node">Θεία Λειτουργία</div></li>
+                                </ul>
+                            </li>
+                            <li class="level-2">
+                                <div class="node" onclick="toggleNode(this)">Σύγκρουση <span class="toggle-icon">+</span></div>
+                                <ul class="hidden">
+                                    <li class="level-3"><div class="node">«Τρεις Γλώσσες»</div></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="level-1">
+                        <div class="node" onclick="toggleNode(this)">Βούλγαροι (864) <span class="toggle-icon">+</span></div>
+                        <ul class="hidden">
+                            <li class="level-2">
+                                <div class="node" onclick="toggleNode(this)">Βάπτιση <span class="toggle-icon">+</span></div>
+                                <ul class="hidden">
+                                    <li class="level-3"><div class="node">Ηγεμόνας Βόρης</div></li>
+                                    <li class="level-3"><div class="node">Ανάδοχος: Μιχαήλ Γ'</div></li>
+                                </ul>
+                            </li>
+                            <li class="level-2">
+                                <div class="node" onclick="toggleNode(this)">Σχίσμα (867) <span class="toggle-icon">+</span></div>
+                                <ul class="hidden">
+                                    <li class="level-3"><div class="node">Φώτιος vs Πάπας</div></li>
+                                    <li class="level-3"><div class="node">Θέμα: Filioque</div></li>
+                                </ul>
+                            </li>
+                            <li class="level-2">
+                                <div class="node" onclick="toggleNode(this)">Λύση (870) <span class="toggle-icon">+</span></div>
+                                <ul class="hidden">
+                                    <li class="level-3"><div class="node">Υπαγωγή στο Βυζάντιο</div></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        ✨✍️ Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικών-Θεατρολόγος, Με την Επιφύλαξη Παντός Δικαιώματος ✍️✨
+    </div>
+
+    <script>
+        function toggleNode(element) {
+            // Βρίσκουμε την λίστα (ul) που είναι αδερφάκι του κουμπιού
+            var nextUl = element.nextElementSibling;
+            
+            // Αν υπάρχει λίστα από κάτω
+            if (nextUl && nextUl.tagName === 'UL') {
+                // Εναλλαγή της κλάσης hidden
+                if (nextUl.classList.contains('hidden')) {
+                    nextUl.classList.remove('hidden');
+                    // Αλλαγή του συμβόλου σε -
+                    element.querySelector('.toggle-icon').textContent = '-';
+                } else {
+                    nextUl.classList.add('hidden');
+                    // Αλλαγή του συμβόλου σε +
+                    element.querySelector('.toggle-icon').textContent = '+';
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
